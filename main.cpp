@@ -52,6 +52,7 @@ int main()
     test_Aaron_shoots1();
     test_Bob_shoots();
     test_Charlie_shoots();
+    test_Aaron_shoots2();
 
     return 0;
 }
@@ -113,6 +114,17 @@ void Charlie_shoots(bool& A_alive, bool& B_alive) {
             A_alive = false; // ever
         }
     }
+}
+
+void Aaron_shoots2(bool& B_alive, bool& C_alive) {
+
+    // Intentionally miss if both opponents are alive
+    if (B_alive && C_alive) {
+        return;
+    }
+
+    // Otherwise, follow Strategy 1
+    Aaron_shoots1(B_alive, C_alive);
 }
 
 // ---------------- Unit Test Implementations ----------------
@@ -284,6 +296,53 @@ void test_Charlie_shoots() {
 
     assert(A_alive == false);
     assert(B_alive == false);
+
+    cout << "Case passed ...\n";
+}
+
+void test_Aaron_shoots2() {
+
+    cout << "\nUnit Testing 5: Function - Aaron_shoots2()\n";
+
+    bool B_alive;
+    bool C_alive;
+
+    // Case 1
+    cout << "Case 1: Bob alive, Charlie alive\n";
+
+    B_alive = true;
+    C_alive = true;
+
+    Aaron_shoots2(B_alive, C_alive);
+
+    assert(B_alive == true);
+    assert(C_alive == true);
+
+    cout << "Aaron intentionally misses his first shot\n";
+    cout << "Both Bob and Charlie are alive.\n";
+    cout << "Case passed ...\n";
+
+    // Case 2
+    cout << "Case 2: Bob dead, Charlie alive\n";
+
+    B_alive = false;
+    C_alive = true;
+
+    Aaron_shoots2(B_alive, C_alive);
+
+    assert(B_alive == false);
+
+    cout << "Case passed ...\n";
+
+    // Case 3
+    cout << "Case 3: Bob alive, Charlie dead\n";
+
+    B_alive = true;
+    C_alive = false;
+
+    Aaron_shoots2(B_alive, C_alive);
+
+    assert(C_alive == false);
 
     cout << "Case passed ...\n";
 }
