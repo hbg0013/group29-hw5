@@ -54,6 +54,80 @@ int main()
     test_Charlie_shoots();
     test_Aaron_shoots2();
 
+    // Strategy 1 win counters
+    int Aaron_wins1 = 0;
+    int Bob_wins1 = 0;
+    int Charlie_wins1 = 0;
+
+    // Strategy 2 win counters
+    int Aaron_wins2 = 0;
+    int Bob_wins2 = 0;
+    int Charlie_wins2 = 0;
+
+    // ---------------- Strategy 1 Simulation ----------------
+
+    cout << "\nReady to test strategy 1 (run 10000 times):\n";
+    
+    for (int i = 0; i < NUM_DUELS; i++) {
+    
+        // Reset contestants at the beginning of each duel
+        bool A_alive = true;
+        bool B_alive = true;
+        bool C_alive = true;
+    
+        while (at_least_two_alive(A_alive, B_alive, C_alive)) {
+    
+            // Aaron's turn
+            if (A_alive) {
+                Aaron_shoots1(B_alive, C_alive);
+            }
+    
+            // Bob's turn
+            if (B_alive &&
+                at_least_two_alive(A_alive, B_alive, C_alive)) {
+    
+                Bob_shoots(A_alive, C_alive);
+            }
+    
+            // Charlie's turn
+            if (C_alive &&
+                at_least_two_alive(A_alive, B_alive, C_alive)) {
+    
+                Charlie_shoots(A_alive, B_alive);
+            }
+        }
+    
+        // Record the winner
+        if (A_alive) {
+            Aaron_wins1++;
+        }
+        else if (B_alive) {
+            Bob_wins1++;
+        }
+        else if (C_alive) {
+            Charlie_wins1++;
+        }
+    }
+
+    // debugging checks
+    // Verify that every duel produced exactly one winner
+    assert(Aaron_wins1 + Bob_wins1 + Charlie_wins1 == NUM_DUELS);
+    
+    // Format percentages to two decimal places
+    cout << fixed << setprecision(2);
+    
+    cout << "Aaron won " << Aaron_wins1 << "/" << NUM_DUELS
+         << " duels or "
+         << 100.0 * Aaron_wins1 / NUM_DUELS << "%\n";
+    
+    cout << "Bob won " << Bob_wins1 << "/" << NUM_DUELS
+         << " duels or "
+         << 100.0 * Bob_wins1 / NUM_DUELS << "%\n";
+    
+    cout << "Charlie won " << Charlie_wins1 << "/" << NUM_DUELS
+         << " duels or "
+         << 100.0 * Charlie_wins1 / NUM_DUELS << "%\n";
+
     return 0;
 }
 
