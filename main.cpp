@@ -46,10 +46,17 @@ int main()
     srand(time(0)); // seeds random num generator using current time
 
     cout << "*** Welcome to the Duel Simulator ***\n";
-   // Run unit tests
+  
+    // Run unit tests
     test_at_least_two_alive();
+    test_Aaron_shoots1();
 
     return 0;
+}
+
+// helper function for random num between 0 and 1
+double random_shot() {
+    return static_cast<double>(rand()) / (RAND_MAX + 1.0);
 }
 
 
@@ -61,6 +68,20 @@ bool at_least_two_alive(bool A_alive, bool B_alive, bool C_alive)
     return (A_alive && B_alive) ||
            (A_alive && C_alive) ||
            (B_alive && C_alive);
+}
+
+void Aaron_shoots1(bool& B_alive, bool& C_alive) {
+
+    if (C_alive) {
+        if (random_shot() < AARON_ACCURACY) {
+            C_alive = false;
+        }
+    }
+    else if (B_alive) {
+        if (random_shot() < AARON_ACCURACY) {
+            B_alive = false;
+        }
+    }
 }
 
 // ---------------- Unit Test Implementations ----------------
@@ -100,4 +121,50 @@ void test_at_least_two_alive() {
     assert(false == at_least_two_alive(false, false, false));
     cout << "Case passed ...\n";
 }
+
+void test_Aaron_shoots1() {
+
+    cout << "\nUnit Testing 2: Function - Aaron_shoots1()\n";
+
+    bool B_alive;
+    bool C_alive;
+
+    // Case 1 =================================
+    cout << "Case 1: Bob alive, Charlie alive\n";
+
+    B_alive = true;
+    C_alive = true;
+
+    Aaron_shoots1(B_alive, C_alive);
+
+    assert(B_alive == true);
+
+    cout << "Case passed ...\n";
+
+    // Case 2 ==================================
+    cout << "Case 2: Bob dead, Charlie alive\n";
+
+    B_alive = false;
+    C_alive = true;
+
+    Aaron_shoots1(B_alive, C_alive);
+
+    assert(B_alive == false);
+
+    cout << "Case passed ...\n";
+
+    // Case 3 ===================================
+    cout << "Case 3: Bob alive, Charlie dead\n";
+
+    B_alive = true;
+    C_alive = false;
+
+    Aaron_shoots1(B_alive, C_alive);
+
+    assert(C_alive == false);
+
+    cout << "Case passed ...\n";
+}
+
+
 
