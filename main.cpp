@@ -50,6 +50,7 @@ int main()
     // Run unit tests
     test_at_least_two_alive();
     test_Aaron_shoots1();
+    test_Bob_shoots();
 
     return 0;
 }
@@ -80,6 +81,20 @@ void Aaron_shoots1(bool& B_alive, bool& C_alive) {
     else if (B_alive) {
         if (random_shot() < AARON_ACCURACY) {
             B_alive = false;
+        }
+    }
+}
+
+void Bob_shoots(bool& A_alive, bool& C_alive) {
+
+    if (C_alive) {
+        if (random_shot() < BOB_ACCURACY) {
+            C_alive = false;
+        }
+    }
+    else if (A_alive) {
+        if (random_shot() < BOB_ACCURACY) {
+            A_alive = false;
         }
     }
 }
@@ -160,6 +175,50 @@ void test_Aaron_shoots1() {
     C_alive = false;
 
     Aaron_shoots1(B_alive, C_alive);
+
+    assert(C_alive == false);
+
+    cout << "Case passed ...\n";
+}
+
+void test_Bob_shoots() {
+
+    cout << "\nUnit Testing 3: Function - Bob_shoots()\n";
+
+    bool A_alive;
+    bool C_alive;
+
+    // Case 1 =======================================
+    cout << "Case 1: Aaron alive, Charlie alive\n";
+
+    A_alive = true;
+    C_alive = true;
+
+    Bob_shoots(A_alive, C_alive);
+
+    assert(A_alive == true);
+
+    cout << "Case passed ...\n";
+
+    // Case 2 =======================================
+    cout << "Case 2: Aaron dead, Charlie alive\n";
+
+    A_alive = false;
+    C_alive = true;
+
+    Bob_shoots(A_alive, C_alive);
+
+    assert(A_alive == false);
+
+    cout << "Case passed ...\n";
+
+    // Case 3 =========================================
+    cout << "Case 3: Aaron alive, Charlie dead\n";
+
+    A_alive = true;
+    C_alive = false;
+
+    Bob_shoots(A_alive, C_alive);
 
     assert(C_alive == false);
 
