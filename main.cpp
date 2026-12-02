@@ -128,6 +128,79 @@ int main()
          << " duels or "
          << 100.0 * Charlie_wins1 / NUM_DUELS << "%\n";
 
+    // ---------------- Strategy 2 Simulation ----------------
+
+    cout << "\nReady to test strategy 2 (run 10000 times):\n";
+    
+    for (int i = 0; i < NUM_DUELS; i++) {
+    
+        // Reset contestants at the beginning of each duel
+        bool A_alive = true;
+        bool B_alive = true;
+        bool C_alive = true;
+    
+        while (at_least_two_alive(A_alive, B_alive, C_alive)) {
+    
+            // Aaron's turn using Strategy 2
+            if (A_alive) {
+                Aaron_shoots2(B_alive, C_alive);
+            }
+    
+            // Bob's turn
+            if (B_alive &&
+                at_least_two_alive(A_alive, B_alive, C_alive)) {
+    
+                Bob_shoots(A_alive, C_alive);
+            }
+    
+            // Charlie's turn
+            if (C_alive &&
+                at_least_two_alive(A_alive, B_alive, C_alive)) {
+    
+                Charlie_shoots(A_alive, B_alive);
+            }
+        }
+    
+        // Record the winner
+        if (A_alive) {
+            Aaron_wins2++;
+        }
+        else if (B_alive) {
+            Bob_wins2++;
+        }
+        else if (C_alive) {
+            Charlie_wins2++;
+        }
+    }
+
+    // results check
+    // Verify total number of winners
+    assert(Aaron_wins2 + Bob_wins2 + Charlie_wins2 == NUM_DUELS);
+    
+    cout << "Aaron won " << Aaron_wins2 << "/" << NUM_DUELS
+         << " duels or "
+         << 100.0 * Aaron_wins2 / NUM_DUELS << "%\n";
+    
+    cout << "Bob won " << Bob_wins2 << "/" << NUM_DUELS
+         << " duels or "
+         << 100.0 * Bob_wins2 / NUM_DUELS << "%\n";
+    
+    cout << "Charlie won " << Charlie_wins2 << "/" << NUM_DUELS
+         << " duels or "
+         << 100.0 * Charlie_wins2 / NUM_DUELS << "%\n";
+
+    // ---------------- Compare Strategies ----------------
+
+    if (Aaron_wins2 > Aaron_wins1) {
+        cout << "\nStrategy 2 is better than strategy 1.\n";
+    }
+    else if (Aaron_wins1 > Aaron_wins2) {
+        cout << "\nStrategy 1 is better than strategy 2.\n";
+    }
+    else {
+        cout << "\nBoth strategies are equally effective.\n";
+    }
+
     return 0;
 }
 
