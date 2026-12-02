@@ -319,8 +319,75 @@ void test_Aaron_shoots1() {
     bool B_alive;
     bool C_alive;
 
-    // Case 1 =================================
+    // Case 1
     cout << "Case 1: Bob alive, Charlie alive\n";
+
+    B_alive = true;
+    C_alive = true;
+
+    cout << "\tAaron is shooting at Charlie\n";
+
+    Aaron_shoots1(B_alive, C_alive);
+
+    assert(B_alive == true);
+
+    if (C_alive) {
+        cout << "\tAaron misses.\n";
+    }
+    else {
+        cout << "\tCharlie is dead.\n";
+    }
+
+    cout << "Case passed ...\n";
+
+    // Case 2
+    cout << "Case 2: Bob dead, Charlie alive\n";
+
+    B_alive = false;
+    C_alive = true;
+
+    cout << "\tAaron is shooting at Charlie\n";
+
+    Aaron_shoots1(B_alive, C_alive);
+
+    assert(B_alive == false);
+
+    if (C_alive) {
+        cout << "\tAaron misses.\n";
+    }
+    else {
+        cout << "\tCharlie is dead.\n";
+    }
+
+    cout << "Case passed ...\n";
+
+    // Case 3
+    cout << "Case 3: Bob alive, Charlie dead\n";
+
+    B_alive = true;
+    C_alive = false;
+
+    cout << "\tAaron is shooting at Bob\n";
+
+    Aaron_shoots1(B_alive, C_alive);
+
+    assert(C_alive == false);
+
+    if (B_alive) {
+        cout << "\tAaron misses.\n";
+    }
+    else {
+        cout << "\tBob is dead.\n";
+    }
+
+    cout << "Case passed ...\n";
+
+    // Additional accuracy test
+cout << "Additional test: Aaron's accuracy\n";
+
+int hits = 0;
+
+for (int i = 0; i < NUM_DUELS; i++) {
 
     B_alive = true;
     C_alive = true;
@@ -329,31 +396,21 @@ void test_Aaron_shoots1() {
 
     assert(B_alive == true);
 
-    cout << "Case passed ...\n";
+    if (!C_alive) {
+        hits++;
+    }
+}
 
-    // Case 2 ==================================
-    cout << "Case 2: Bob dead, Charlie alive\n";
+double accuracy = static_cast<double>(hits) / NUM_DUELS;
 
-    B_alive = false;
-    C_alive = true;
+assert(accuracy > AARON_ACCURACY - 0.03);
+assert(accuracy < AARON_ACCURACY + 0.03);
 
-    Aaron_shoots1(B_alive, C_alive);
+cout << "\tObserved accuracy: "
+     << fixed << setprecision(2)
+     << accuracy * 100.0 << "%\n";
 
-    assert(B_alive == false);
-
-    cout << "Case passed ...\n";
-
-    // Case 3 ===================================
-    cout << "Case 3: Bob alive, Charlie dead\n";
-
-    B_alive = true;
-    C_alive = false;
-
-    Aaron_shoots1(B_alive, C_alive);
-
-    assert(C_alive == false);
-
-    cout << "Case passed ...\n";
+cout << "Accuracy test passed ...\n";
 }
 
 void test_Bob_shoots() {
@@ -363,8 +420,75 @@ void test_Bob_shoots() {
     bool A_alive;
     bool C_alive;
 
-    // Case 1 =======================================
+    // Case 1
     cout << "Case 1: Aaron alive, Charlie alive\n";
+
+    A_alive = true;
+    C_alive = true;
+
+    cout << "\tBob is shooting at Charlie\n";
+
+    Bob_shoots(A_alive, C_alive);
+
+    assert(A_alive == true);
+
+    if (C_alive) {
+        cout << "\tBob misses.\n";
+    }
+    else {
+        cout << "\tCharlie is dead.\n";
+    }
+
+    cout << "Case passed ...\n";
+
+    // Case 2
+    cout << "Case 2: Aaron dead, Charlie alive\n";
+
+    A_alive = false;
+    C_alive = true;
+
+    cout << "\tBob is shooting at Charlie\n";
+
+    Bob_shoots(A_alive, C_alive);
+
+    assert(A_alive == false);
+
+    if (C_alive) {
+        cout << "\tBob misses.\n";
+    }
+    else {
+        cout << "\tCharlie is dead.\n";
+    }
+
+    cout << "Case passed ...\n";
+
+    // Case 3
+    cout << "Case 3: Aaron alive, Charlie dead\n";
+
+    A_alive = true;
+    C_alive = false;
+
+    cout << "\tBob is shooting at Aaron\n";
+
+    Bob_shoots(A_alive, C_alive);
+
+    assert(C_alive == false);
+
+    if (A_alive) {
+        cout << "\tBob misses.\n";
+    }
+    else {
+        cout << "\tAaron is dead.\n";
+    }
+
+    cout << "Case passed ...\n";
+
+    // Additional accuracy test
+cout << "Additional test: Bob's accuracy\n";
+
+int hits = 0;
+
+for (int i = 0; i < NUM_DUELS; i++) {
 
     A_alive = true;
     C_alive = true;
@@ -373,31 +497,21 @@ void test_Bob_shoots() {
 
     assert(A_alive == true);
 
-    cout << "Case passed ...\n";
+    if (!C_alive) {
+        hits++;
+    }
+}
 
-    // Case 2 =======================================
-    cout << "Case 2: Aaron dead, Charlie alive\n";
+double accuracy = static_cast<double>(hits) / NUM_DUELS;
 
-    A_alive = false;
-    C_alive = true;
+assert(accuracy > BOB_ACCURACY - 0.03);
+assert(accuracy < BOB_ACCURACY + 0.03);
 
-    Bob_shoots(A_alive, C_alive);
+cout << "\tObserved accuracy: "
+     << fixed << setprecision(2)
+     << accuracy * 100.0 << "%\n";
 
-    assert(A_alive == false);
-
-    cout << "Case passed ...\n";
-
-    // Case 3 =========================================
-    cout << "Case 3: Aaron alive, Charlie dead\n";
-
-    A_alive = true;
-    C_alive = false;
-
-    Bob_shoots(A_alive, C_alive);
-
-    assert(C_alive == false);
-
-    cout << "Case passed ...\n";
+cout << "Accuracy test passed ...\n";
 }
 
 void test_Charlie_shoots() {
@@ -413,11 +527,14 @@ void test_Charlie_shoots() {
     A_alive = true;
     B_alive = true;
 
+    cout << "\tCharlie is shooting at Bob\n";
+
     Charlie_shoots(A_alive, B_alive);
 
     assert(A_alive == true);
     assert(B_alive == false);
 
+    cout << "\tBob is dead.\n";
     cout << "Case passed ...\n";
 
     // Case 2
@@ -426,11 +543,14 @@ void test_Charlie_shoots() {
     A_alive = false;
     B_alive = true;
 
+    cout << "\tCharlie is shooting at Bob\n";
+
     Charlie_shoots(A_alive, B_alive);
 
     assert(A_alive == false);
     assert(B_alive == false);
 
+    cout << "\tBob is dead.\n";
     cout << "Case passed ...\n";
 
     // Case 3
@@ -439,14 +559,16 @@ void test_Charlie_shoots() {
     A_alive = true;
     B_alive = false;
 
+    cout << "\tCharlie is shooting at Aaron\n";
+
     Charlie_shoots(A_alive, B_alive);
 
     assert(A_alive == false);
     assert(B_alive == false);
 
+    cout << "\tAaron is dead.\n";
     cout << "Case passed ...\n";
 }
-
 void test_Aaron_shoots2() {
 
     cout << "\nUnit Testing 5: Function - Aaron_shoots2()\n";
@@ -465,8 +587,8 @@ void test_Aaron_shoots2() {
     assert(B_alive == true);
     assert(C_alive == true);
 
-    cout << "Aaron intentionally misses his first shot\n";
-    cout << "Both Bob and Charlie are alive.\n";
+    cout << "\tAaron intentionally misses his first shot\n";
+    cout << "\tBoth Bob and Charlie are alive.\n";
     cout << "Case passed ...\n";
 
     // Case 2
@@ -475,9 +597,18 @@ void test_Aaron_shoots2() {
     B_alive = false;
     C_alive = true;
 
+    cout << "\tAaron is shooting at Charlie\n";
+
     Aaron_shoots2(B_alive, C_alive);
 
     assert(B_alive == false);
+
+    if (C_alive) {
+        cout << "\tAaron misses.\n";
+    }
+    else {
+        cout << "\tCharlie is dead.\n";
+    }
 
     cout << "Case passed ...\n";
 
@@ -487,12 +618,50 @@ void test_Aaron_shoots2() {
     B_alive = true;
     C_alive = false;
 
+    cout << "\tAaron is shooting at Bob\n";
+
     Aaron_shoots2(B_alive, C_alive);
 
     assert(C_alive == false);
 
+    if (B_alive) {
+        cout << "\tAaron misses.\n";
+    }
+    else {
+        cout << "\tBob is dead.\n";
+    }
+
     cout << "Case passed ...\n";
+
+    // Additional accuracy test
+cout << "Additional test: Aaron's accuracy with one opponent\n";
+
+int hits = 0;
+
+for (int i = 0; i < NUM_DUELS; i++) {
+
+    B_alive = true;
+    C_alive = false;
+
+    Aaron_shoots2(B_alive, C_alive);
+
+    assert(C_alive == false);
+
+    if (!B_alive) {
+        hits++;
+    }
 }
 
+double accuracy = static_cast<double>(hits) / NUM_DUELS;
+
+assert(accuracy > AARON_ACCURACY - 0.03);
+assert(accuracy < AARON_ACCURACY + 0.03);
+
+cout << "\tObserved accuracy: "
+     << fixed << setprecision(2)
+     << accuracy * 100.0 << "%\n";
+
+cout << "Accuracy test passed ...\n";
+}
 
 
