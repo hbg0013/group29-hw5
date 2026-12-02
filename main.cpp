@@ -51,12 +51,14 @@ int main()
     test_at_least_two_alive();
     test_Aaron_shoots1();
     test_Bob_shoots();
+    test_Charlie_shoots();
 
     return 0;
 }
 
 // helper function for random num between 0 and 1
-double random_shot() {
+double random_shot() 
+{
     return static_cast<double>(rand()) / (RAND_MAX + 1.0);
 }
 
@@ -95,6 +97,20 @@ void Bob_shoots(bool& A_alive, bool& C_alive) {
     else if (A_alive) {
         if (random_shot() < BOB_ACCURACY) {
             A_alive = false;
+        }
+    }
+}
+
+void Charlie_shoots(bool& A_alive, bool& B_alive) {
+
+    if (B_alive) {
+        if (random_shot() < CHARLIE_ACCURACY) { // technically don't need ranom since accuracy 100%
+            B_alive = false; // charlie doesn't miss
+        }
+    }
+    else if (A_alive) {
+        if (random_shot() < CHARLIE_ACCURACY) {
+            A_alive = false; // ever
         }
     }
 }
@@ -221,6 +237,53 @@ void test_Bob_shoots() {
     Bob_shoots(A_alive, C_alive);
 
     assert(C_alive == false);
+
+    cout << "Case passed ...\n";
+}
+
+void test_Charlie_shoots() {
+
+    cout << "\nUnit Testing 4: Function - Charlie_shoots()\n";
+
+    bool A_alive;
+    bool B_alive;
+
+    // Case 1
+    cout << "Case 1: Aaron alive, Bob alive\n";
+
+    A_alive = true;
+    B_alive = true;
+
+    Charlie_shoots(A_alive, B_alive);
+
+    assert(A_alive == true);
+    assert(B_alive == false);
+
+    cout << "Case passed ...\n";
+
+    // Case 2
+    cout << "Case 2: Aaron dead, Bob alive\n";
+
+    A_alive = false;
+    B_alive = true;
+
+    Charlie_shoots(A_alive, B_alive);
+
+    assert(A_alive == false);
+    assert(B_alive == false);
+
+    cout << "Case passed ...\n";
+
+    // Case 3
+    cout << "Case 3: Aaron alive, Bob dead\n";
+
+    A_alive = true;
+    B_alive = false;
+
+    Charlie_shoots(A_alive, B_alive);
+
+    assert(A_alive == false);
+    assert(B_alive == false);
 
     cout << "Case passed ...\n";
 }
